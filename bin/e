@@ -4,8 +4,7 @@ if [[ "$TERM_PROGRAM" == "vscode" ]]; then
 else
   for editor in hx nvim vim vi nano; do
     if command -v "$editor" &> /dev/null; then
-      "$editor" "$@"
-      break
+      exec "$editor" "$@"
     fi
   done
   exit 1
