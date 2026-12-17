@@ -1,5 +1,5 @@
-[shell]
-paths = [
+[shell.paths]
+"50-main" = [
   "$HOME/.local/bin",
   "$HOME/.local/share/mise/shims",
 ]

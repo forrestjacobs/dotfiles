@@ -25,8 +25,11 @@ set -gx {{ $envName }} "{{ $envValue }}"
 
 p_source {{ if eq .chezmoi.os "darwin" }}/opt/homebrew{{ else }}/home/linuxbrew/.linuxbrew{{ end }}/bin/brew shellenv fish
 
-{{ range $path := .shell.paths -}}
+{{ range $pathGroup, $paths := .shell.paths -}}
+# {{ $pathGroup }} paths
+{{ range $path := $paths -}}
 add_path "{{ $path }}"
+{{ end }}
 {{ end }}
 
 {{ range $abbrName, $abbrValue := .shell.abbr -}}
