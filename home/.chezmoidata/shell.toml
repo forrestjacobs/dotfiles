@@ -1,6 +1,7 @@
 [shell.paths]
 "50-main" = [
   "$HOME/.local/bin",
+  "$HOME/.local/share/chezmoi/bin",
   "$HOME/.local/share/mise/shims",
 ]
 
