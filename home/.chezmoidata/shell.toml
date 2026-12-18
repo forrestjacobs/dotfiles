@@ -1,6 +1,6 @@
 [shell.paths]
 25-local   = "$HOME/.local/bin"
-30-chezmoi = "$HOME/.local/share/chezmoi/bin"
+30-chezmoi = "$CHEZMOI_WORKING_TREE/bin"
 50-mise    = "$HOME/.local/share/mise/shims"
 
 [shell.env]

@@ -19,6 +19,7 @@ function add_path -a p
   contains -- "$p" $PATH; or set -gx PATH "$p" $PATH
 end
 
+set -gx CHEZMOI_WORKING_TREE "{{ .chezmoi.workingTree }}"
 {{ range $envName, $envValue := .shell.env -}}
 set -gx {{ $envName }} "{{ $envValue }}"
 {{ end }}

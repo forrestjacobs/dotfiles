@@ -15,6 +15,7 @@ add_path () {
   [[ ":$PATH:" == *":$1:"* ]] || export PATH="$1:$PATH"
 }
 
+export CHEZMOI_WORKING_TREE="{{ .chezmoi.workingTree }}"
 {{ range $envName, $envValue := .shell.env -}}
 export {{ $envName }}="{{ $envValue }}"
 {{ end }}
