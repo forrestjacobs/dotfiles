@@ -4,16 +4,6 @@ functions -e ll
 set -gx MISE_FISH_AUTO_ACTIVATE 0
 
 # shared config
-set -g cache_path "$HOME/.cache/dotfiles/fish"
-test -d "$cache_path"; or mkdir -p "$cache_path"
-
-function p_source -a name
-  set -l file_path "$cache_path/$(path basename "$name")"
-  if set -l cmd_path (command -v "$name")
-    test "$cmd_path" -ot "$file_path"; or $argv > "$file_path"
-    source "$file_path"
-  end
-end
 
 function add_path -a p
   contains -- "$p" $PATH; or set -gx PATH "$p" $PATH
@@ -24,7 +14,7 @@ set -gx CHEZMOI_WORKING_TREE "{{ .chezmoi.workingTree }}"
 set -gx {{ $envName }} "{{ $envValue }}"
 {{ end }}
 
-p_source {{ if eq .chezmoi.os "darwin" }}/opt/homebrew{{ else }}/home/linuxbrew/.linuxbrew{{ end }}/bin/brew shellenv fish
+{{ template "source" "brew shellenv fish" }}
 
 {{ range $pathName, $path := .shell.paths -}}
 # {{ $pathName }}
@@ -35,6 +25,6 @@ add_path "{{ $path }}"
 abbr {{ $abbrName }} "{{ $abbrValue }}"
 {{ end }}
 
-p_source fzf --fish
-p_source starship init fish --print-full-init
-p_source zoxide init fish
+{{ template "source" "fzf --fish" }}
+{{ template "source" "starship init fish --print-full-init" }}
+{{ template "source" "zoxide init fish" }}
