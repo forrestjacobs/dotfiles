@@ -21,6 +21,8 @@ LESS="-iRFXMx4"
 LESSHISTFILE="$HOME/.cache/less-hist"
 # man
 MANOPT="--no-justification"
+# mise
+MISE_FISH_AUTO_ACTIVATE=0
 # starship
 STARSHIP_LOG="error"
 
