@@ -53,3 +53,5 @@ set -g window-status-format " #I:#W#{p1:window_flags} "
 set -g window-status-current-format " #I:#W#{p1:window_flags} "
 
 set -g status-right-length 60
+
+{{ . | dig "tmux" "extra_config" "" }}
