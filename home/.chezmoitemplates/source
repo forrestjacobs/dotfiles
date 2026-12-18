@@ -1,11 +1,27 @@
 {{ $input := splitList " " . -}}
 {{ $name := first $input -}}
-{{ $args := rest $input -}}
 
-{{ $paths := list "/opt/homebrew/bin" "/home/linuxbrew/.linuxbrew/bin" -}}
-{{ $exec := or (findExecutable $name $paths) (lookPath $name) -}}
+{{ $paths := list
+  "/opt/homebrew/bin"
+  "/home/linuxbrew/.linuxbrew/bin"
+  "/usr/local/bin"
+  "/usr/bin"
+  "/bin"
+-}}
+{{ $exec := findExecutable $name $paths -}}
 
 {{ if $exec -}}
 # {{ . }}
-{{ outputList $exec $args -}}
+{{ outputList
+  "env"
+  (concat
+    (list
+      "-i"
+      (print "HOME=" (env "HOME"))
+      (print "PATH=" ($paths | join ":"))
+      $exec
+    )
+    (rest $input)
+  )
+-}}
 {{ end -}}
