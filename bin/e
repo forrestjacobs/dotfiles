@@ -1,11 +1,11 @@
-#!/usr/bin/env bash
-if [[ "$TERM_PROGRAM" == "vscode" ]]; then
-  code --wait "$@"
-else
-  for editor in hx nvim vim vi nano; do
-    if command -v "$editor" &> /dev/null; then
-      exec "$editor" "$@"
-    fi
-  done
-  exit 1
+#!/bin/sh
+if [ "$TERM_PROGRAM" = "vscode" ]; then
+  exec code --wait "$@"
 fi
+
+for editor in hx nvim vim vi nano; do
+  if command -v "$editor" > /dev/null 2>&1; then
+    exec "$editor" "$@"
+  fi
+done
+exit 1

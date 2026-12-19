@@ -1,6 +1,6 @@
-#!/usr/bin/env bash
-if command -v eza &> /dev/null; then
-  eza -aagl --smart-group "$@"
+#!/bin/sh
+if command -v eza > /dev/null 2>&1; then
+  exec eza -aagl --smart-group "$@"
 else
-  ls -al "$@"
+  exec ls -al "$@"
 fi

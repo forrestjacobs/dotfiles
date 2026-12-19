@@ -1,12 +1,12 @@
-#!/usr/bin/env bash
+#!/bin/sh
 if [ $# -eq 0 ] || [ -d "$1" ]; then
-  if command -v eza &> /dev/null; then
-    eza "$@"
+  if command -v eza > /dev/null 2>&1; then
+    exec eza "$@"
   else
-    ls "$@"
+    exec ls "$@"
   fi
-elif command -v bat &> /dev/null; then
-  bat -p "$@"
+elif command -v bat > /dev/null 2>&1; then
+  exec bat -p "$@"
 else
-  $PAGER "$@"
+  exec $PAGER "$@"
 fi

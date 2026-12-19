@@ -1,7 +1,2 @@
-#!/usr/bin/env bash
-cmd="tmux -u new -A -s main"
-if [ "$1" == cat ]; then
-  echo "$cmd"
-  exit
-fi
-exec bash -c "$cmd"
+#!/bin/sh
+exec tmux -u new -A -s main
