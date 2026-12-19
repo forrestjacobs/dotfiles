@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-brewfile="${HOME}/.config/homebrew/Brewfile"
+brewfile="${CHEZMOI_WORKING_TREE}/Brewfile"
 
 describe() {
   echo "Homebrew bundle"
