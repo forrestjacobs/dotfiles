@@ -19,6 +19,7 @@ export {{ $envName }}="{{ $envValue }}"
 {{ end }}
 
 {{ template "source" (print "brew shellenv " .shell.name) }}
+{{ template "source" (print (env "HOME") "/.pyenv/bin/pyenv init - " .shell.name) }}
 
 {{ range $pathName, $path := .shell.paths -}}
 # {{ $pathName }}

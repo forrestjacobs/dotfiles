@@ -8,7 +8,12 @@
   "/usr/bin"
   "/bin"
 -}}
-{{ $exec := findExecutable $name $paths -}}
+{{ $exec := "" -}}
+{{ if $name | hasPrefix "/" | not -}}
+{{ $exec = findExecutable $name $paths -}}
+{{ else if stat $name -}}
+{{ $exec = $name -}}
+{{ end -}}
 
 {{ if $exec -}}
 # {{ . }}
