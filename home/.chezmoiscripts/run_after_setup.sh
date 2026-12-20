@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-dot_setup
+"${CHEZMOI_WORKING_TREE:?}/bin/dot_setup"
