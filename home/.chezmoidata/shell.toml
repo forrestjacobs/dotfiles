@@ -16,7 +16,6 @@ TIME_STYLE="iso"
 # fish
 fish_greeting=""
 # less
-PAGER="less"
 LESS="-iRFXMx4"
 LESSHISTFILE="$HOME/.cache/less-hist"
 # man
