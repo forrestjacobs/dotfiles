@@ -6,7 +6,9 @@ describe() {
 }
 
 check() {
-  [[ "$(git config --global credential.https://github.com.helper)" = *"gh auth git-credential"* ]]
+  if command -v git &> /dev/null; then
+    [[ "$(git config --global credential.https://github.com.helper)" = *"gh auth git-credential"* ]]
+  fi
 }
 
 fix() {

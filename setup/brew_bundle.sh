@@ -8,7 +8,9 @@ describe() {
 }
 
 check() {
-  brew bundle check --file "${brewfile}" --no-upgrade
+  if command -v brew &> /dev/null; then
+    brew bundle check --file "${brewfile}" --no-upgrade
+  fi
 }
 
 fix() {

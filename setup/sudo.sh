@@ -12,7 +12,7 @@ describe() {
 check() {
   if [[ "$(uname)" == "Darwin" ]]; then
     [ -f /etc/pam.d/sudo_local ]
-  else
+  elif command -v sudo &> /dev/null; then
     [[ $(sudo -nl) = *"NOPASSWD: ALL"* ]]
   fi
 }
