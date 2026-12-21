@@ -10,7 +10,7 @@ check() {
 }
 
 fix() {
-  if command -v lsb_release &> /dev/null && [[ "$(lsb_release -is)" == "Debian" ]] && (( "$(lsb_release -rs)" >= 12 )); then
+  if command -v apt-get; then
     sudo DEBIAN_FRONTEND=noninteractive apt-get update --yes
     sudo DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends fish
   fi
