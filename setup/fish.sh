@@ -10,14 +10,17 @@ check() {
 }
 
 fix() {
-  if command -v apt-get; then
-    sudo DEBIAN_FRONTEND=noninteractive apt-get update --yes
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends fish
-  fi
-
   if ! command -v fish &> /dev/null; then
-    >&2 echo "install fish and then try again"
-    exit 1
+    if command -v apt-get; then
+      sudo DEBIAN_FRONTEND=noninteractive apt-get update --yes
+      sudo DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends fish
+    elif [[ "$(uname)" == "Darwin" ]]; then
+      dot_setup brew
+      dot_setup brew_bundle
+    else
+      >&2 echo "install fish and then try again"
+      exit 1
+    fi
   fi
 
   fish_path="$(type -P fish)"
