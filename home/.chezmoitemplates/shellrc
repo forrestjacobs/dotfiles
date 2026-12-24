@@ -2,11 +2,11 @@
 
 {{ if eq $.shell.name "fish" -}}
 function add_path -a p
-  contains -- "$p" $PATH; or set -gx PATH "$p" $PATH
+  set -gx PATH "$p" $PATH
 end
 {{ else -}}
 add_path () {
-  [[ ":$PATH:" == *":$1:"* ]] || export PATH="$1:$PATH"
+  export PATH="$1:$PATH"
 }
 {{ end }}
 
@@ -18,9 +18,7 @@ export {{ $envName }}="{{ $envValue }}"
 {{ end -}}
 {{ end }}
 
-if test -z "$HOMEBREW_PREFIX"{{ if ne $.shell.name "fish" -}}; then{{ end }}
 {{ template "source" (print "brew shellenv " .shell.name) }}
-{{ if eq $.shell.name "fish" -}}end{{ else }}fi{{ end }}
 
 {{ range $pathName, $path := .shell.paths -}}
 # {{ $pathName }}
