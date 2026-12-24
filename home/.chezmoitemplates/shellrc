@@ -18,13 +18,16 @@ export {{ $envName }}="{{ $envValue }}"
 {{ end -}}
 {{ end }}
 
+if test -z "$HOMEBREW_PREFIX"{{ if ne $.shell.name "fish" -}}; then{{ end }}
 {{ template "source" (print "brew shellenv " .shell.name) }}
-{{ template "source" (print (env "HOME") "/.pyenv/bin/pyenv init - " .shell.name) }}
+{{ if eq $.shell.name "fish" -}}end{{ else }}fi{{ end }}
 
 {{ range $pathName, $path := .shell.paths -}}
 # {{ $pathName }}
 add_path "{{ $path }}"
 {{ end }}
+
+{{ template "source" (print (env "HOME") "/.pyenv/bin/pyenv init - " .shell.name) }}
 
 {{ range $abbrName, $abbrValue := .shell.abbr -}}
 {{ if eq $.shell.name "fish" -}}
